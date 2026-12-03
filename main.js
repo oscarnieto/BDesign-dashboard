@@ -15,12 +15,10 @@ const GC2  = () => isLight() ? 'rgba(0,0,0,.06)' : 'rgba(255,255,255,.05)';
 const GC3  = () => isLight() ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.08)';
 const WC   = () => isLight() ? '#12152a' : '#ffffff';
 const WA   = () => isLight() ? 'rgba(18,21,42,.08)' : 'rgba(255,255,255,.08)';
-const WD   = () => isLight() ? 'rgba(18,21,42,.3)'  : 'rgba(255,255,255,.3)';
 const WM   = () => isLight() ? 'rgba(18,21,42,.5)'  : 'rgba(255,255,255,.5)';
 const WL   = () => isLight() ? 'rgba(18,21,42,.7)'  : 'rgba(255,255,255,.7)';
 const WP   = () => isLight() ? 'rgba(18,21,42,.8)'  : 'rgba(255,255,255,.8)';
 const WBG  = () => isLight() ? 'rgba(18,21,42,.07)' : 'rgba(255,255,255,.07)';
-const YM   = () => isLight() ? 'rgba(18,21,42,.45)' : 'rgba(255,222,0,.45)';
 const YBG  = () => isLight() ? 'rgba(18,21,42,.15)' : 'rgba(255,222,0,.15)';
 
 function applyTheme(theme, rerender = true) {
@@ -181,8 +179,6 @@ function renderCombo(d, mob) {
   const wm = ml.map((_, i) => d.tipologia.categories.reduce((s, c) => s + (c.monthly[i] || 0), 0));
   const hm = ml.map((_, i) => d.negHoras.categories.reduce((s, c) => s + (c.monthly[i] || 0), 0));
   const mxi = wm.indexOf(Math.max(...wm));
-  const wm25 = lastData2025 ? ml.map((_, i) => lastData2025.tipologia.categories.reduce((s, c) => s + (c.monthly[i] || 0), 0)) : null;
-  const hm25 = lastData2025 ? ml.map((_, i) => lastData2025.negHoras.categories.reduce((s, c) => s + (c.monthly[i] || 0), 0)) : null;
   charts.combo = new Chart(document.getElementById("combo"), {
     type: "bar",
     data: {
@@ -198,19 +194,7 @@ function renderCombo(d, mob) {
           type: "bar", label: "Total trabajos", data: wm,
           backgroundColor: wm.map((_, i) => i === mxi ? Y : "#464a72"),
           borderRadius: 4, yAxisID: "y", order: 1
-        },
-        ...(wm25 ? [{
-          type: "line", label: "Trabajos 2025", data: wm25,
-          borderColor: YM(), borderDash: [5, 4],
-          pointRadius: 3, pointBackgroundColor: YM(),
-          tension: .35, fill: false, yAxisID: "y", order: 2
-        }] : []),
-        ...(hm25 ? [{
-          type: "line", label: "Horas 2025", data: hm25,
-          borderColor: WD(), borderDash: [5, 4],
-          pointRadius: 3, pointBackgroundColor: WD(),
-          tension: .35, fill: false, yAxisID: "y1", order: 0
-        }] : [])
+        }
       ]
     },
     options: {
